@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Indian Wedding Theme - Warm, Festive Colors */
+    --background: 45 40% 97%;
+    --foreground: 15 60% 15%;
+
+    --card: 45 30% 95%;
+    --card-foreground: 15 60% 15%;
+
+    --popover: 45 30% 95%;
+    --popover-foreground: 15 60% 15%;
+
+    /* Deep Maroon - Primary */
+    --primary: 350 70% 30%;
+    --primary-foreground: 45 50% 95%;
+
+    /* Golden Yellow - Secondary */
+    --secondary: 45 85% 55%;
+    --secondary-foreground: 15 60% 15%;
+
+    /* Muted Cream */
+    --muted: 40 30% 90%;
+    --muted-foreground: 15 30% 40%;
+
+    /* Accent - Bright Orange/Red */
+    --accent: 25 90% 55%;
+    --accent-foreground: 45 50% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 40 40% 85%;
+    --input: 40 40% 85%;
+    --ring: 350 70% 40%;
+
+    --radius: 0.5rem;
+
+    /* Custom Theme Colors */
+    --gold: 45 85% 55%;
+    --gold-light: 45 80% 70%;
+    --gold-dark: 40 80% 40%;
+    --maroon: 350 70% 30%;
+    --maroon-light: 350 50% 45%;
+    --maroon-dark: 350 80% 20%;
+    --cream: 45 40% 97%;
+    --cream-dark: 40 30% 90%;
+    --festive-red: 0 75% 50%;
+    --festive-orange: 25 90% 55%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(350 70% 25%) 0%, hsl(350 60% 35%) 50%, hsl(25 70% 40%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(40 80% 40%) 0%, hsl(45 85% 55%) 50%, hsl(50 80% 65%) 100%);
+    --gradient-festive: linear-gradient(180deg, hsl(350 70% 30%) 0%, hsl(350 60% 40%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(45 30% 98%) 0%, hsl(40 30% 92%) 100%);
+
+    /* Shadows */
+    --shadow-gold: 0 4px 20px -2px hsla(45, 85%, 55%, 0.3);
+    --shadow-maroon: 0 4px 20px -2px hsla(350, 70%, 30%, 0.25);
+    --shadow-card: 0 4px 24px -4px hsla(15, 30%, 20%, 0.12);
+    --shadow-hover: 0 8px 32px -4px hsla(350, 70%, 30%, 0.2);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 15 30% 10%;
+    --foreground: 45 30% 95%;
+
+    --card: 15 25% 15%;
+    --card-foreground: 45 30% 95%;
+
+    --popover: 15 25% 15%;
+    --popover-foreground: 45 30% 95%;
+
+    --primary: 45 85% 55%;
+    --primary-foreground: 15 60% 10%;
+
+    --secondary: 350 50% 40%;
+    --secondary-foreground: 45 30% 95%;
+
+    --muted: 15 20% 20%;
+    --muted-foreground: 40 20% 70%;
+
+    --accent: 25 80% 50%;
+    --accent-foreground: 15 60% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 15 20% 25%;
+    --input: 15 20% 25%;
+    --ring: 45 85% 55%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .decorative-border {
+    position: relative;
+  }
+
+  .decorative-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--maroon)) 50%, hsl(var(--gold)) 100%) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, hsl(40 80% 45%) 0%, hsl(45 90% 60%) 50%, hsl(50 85% 70%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .pattern-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30z' fill='%23D4A84B' fill-opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  .festive-glow {
+    box-shadow: 0 0 40px -10px hsla(45, 85%, 55%, 0.4),
+                0 0 80px -20px hsla(350, 70%, 40%, 0.2);
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
